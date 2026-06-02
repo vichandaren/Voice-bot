@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice Agent — Chat with Your Files</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Voice agent</h1>
+    <p class="subtitle">LiveKit · Azure OpenAI · Chat with your files</p>
+    <div id="connStatus" class="conn-pill conn-pill-idle">
+      <span class="conn-dot"></span>
+      <span id="connText">Disconnected</span>
+    </div>
+  </header>
+
+  <!-- File upload zone -->
+  <div class="upload-section">
+    <p class="upload-label">Upload a file to chat about</p>
+    <div id="dropZone" class="drop-zone">
+      <input type="file" id="fileInput" hidden
+             accept=".csv,.tsv,.xlsx,.xls,.txt,.md,.json,.pdf">
+      <div id="dropContent" class="drop-content">
+        <div class="drop-icon">📁</div>
+        <p class="drop-text">Click or drop a file here</p>
+        <p class="drop-hint">CSV, Excel, PDF, TXT, JSON · Max 5MB</p>
+      </div>
+      <div id="fileLoaded" class="file-loaded hidden">
+        <div class="file-icon">✓</div>
+        <div class="file-info">
+          <p class="file-name" id="fileName"></p>
+          <p class="file-meta" id="fileMeta"></p>
+        </div>
+        <button id="removeFileBtn" class="btn-remove">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="orb-container">
+    <div id="orb" class="orb idle">
+      <div class="orb-inner">
+        <div class="orb-core"></div>
+      </div>
+    </div>
+    <p id="status" class="status">Click Start to begin</p>
+  </div>
+
+  <div class="controls">
+    <button id="startBtn" class="btn btn-primary">Start call</button>
+    <button id="stopBtn" class="btn btn-secondary" disabled>End call</button>
+    <button id="muteBtn" class="btn btn-secondary" disabled>Mute mic</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <p class="stat-label">Latency</p>
+      <p class="stat-val" id="statLatency">—</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Quality</p>
+      <p class="stat-val" id="statQuality">—</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Duration</p>
+      <p class="stat-val" id="statDuration">00:00</p>
+    </div>
+  </div>
+
+  <div class="transcript-section">
+    <p class="transcript-label">Conversation</p>
+    <div id="transcript" class="transcript">
+      <p class="empty-hint">Upload a file, then click Start to chat about it.</p>
+    </div>
+  </div>
+
+  <p class="footer-hint">
+    Speak naturally — interrupt anytime by talking over the bot
+  </p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.5.5/dist/livekit-client.umd.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
